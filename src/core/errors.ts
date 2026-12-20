@@ -1,6 +1,7 @@
 export type WalletErrorCode =
   | "no_window"
   | "wallet_gone"
+  | "session_ended"
   | "feature_missing"
   | "no_account"
   | "chain_unsupported"

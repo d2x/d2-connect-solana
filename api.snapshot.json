@@ -1,6 +1,7 @@
 {
   "core": {
     "Session": "type",
+    "SessionChange": "type",
     "SignedMessage": "type",
     "TransactionRequest": "type",
     "Wallet": "type",

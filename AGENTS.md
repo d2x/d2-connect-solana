@@ -4,7 +4,7 @@ Rules for every person and agent working on d2-connect-solana. `CLAUDE.md` only 
 
 ## What this is
 
-A small library that lets a web app connect Solana wallets through the Wallet Standard. It does four things: finds the wallets that have registered on the page, connects, asks a wallet to sign a message, and asks a wallet to sign and send a transaction. It has a framework-free core and a thin React layer.
+A small library that lets a web app connect Solana wallets through the Wallet Standard. It finds the wallets that have registered on the page, connects, follows account changes, disconnects, asks a wallet to sign a message, and asks a wallet to sign and send a transaction. It has a framework-free core and a thin React layer.
 
 ## Boundaries
 
@@ -12,7 +12,7 @@ Never bend these:
 
 - **No dependencies.** The core has none. The React layer has React as a peer dependency and nothing else. Development tools are the only installed packages, each pinned to an exact version at least 21 days old.
 - **Discovery is the Wallet Standard and nothing else.** Wallets are found through the `wallet-standard:register-wallet` and `wallet-standard:app-ready` window events. The library never looks for a named wallet on `window` and ships no list of wallets.
-- **Three wallet features only:** `standard:connect`, `solana:signMessage`, `solana:signAndSendTransaction`. A new feature needs an issue and the maintainers' agreement first.
+- **Five wallet features only:** `standard:connect`, `standard:events`, `standard:disconnect`, `solana:signMessage`, `solana:signAndSendTransaction`. A wallet is listed only if it offers `standard:connect`, `solana:signMessage`, and `solana:signAndSendTransaction`; `standard:events` and `standard:disconnect` are used when a wallet offers them, because the Wallet Standard describes both as features a wallet may implement. Of `standard:events`, only the `change` event is used. A new feature needs an issue and the maintainers' agreement first.
 - **Solana only.** Another chain is a separate library.
 - **Nothing project-specific.** No application name, address, mint, endpoint, key, or secret in the source, tests, or docs.
 - **The library never holds a key, never builds a transaction, and never talks to the network.** It passes bytes between the app and the wallet.

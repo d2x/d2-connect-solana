@@ -13,11 +13,23 @@ function isUserRejection(error: unknown): boolean {
   );
 }
 
+function walletErrorOf(error: unknown): WalletError {
+  const code = isUserRejection(error) ? "user_rejected" : "wallet_failed";
+  return new WalletError(code, { cause: error });
+}
+
 export async function askWallet(request: () => Promise<unknown>): Promise<unknown> {
   try {
     return await request();
   } catch (error) {
-    const code = isUserRejection(error) ? "user_rejected" : "wallet_failed";
-    throw new WalletError(code, { cause: error });
+    throw walletErrorOf(error);
+  }
+}
+
+export function askWalletNow(request: () => unknown): unknown {
+  try {
+    return request();
+  } catch (error) {
+    throw walletErrorOf(error);
   }
 }
