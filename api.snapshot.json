@@ -1,4 +1,13 @@
 {
-  "core": {},
+  "core": {
+    "Session": "type",
+    "SignedMessage": "type",
+    "TransactionRequest": "type",
+    "Wallet": "type",
+    "WalletError": "class",
+    "WalletErrorCode": "type",
+    "WalletList": "type",
+    "watchWallets": "function"
+  },
   "react": {}
 }
